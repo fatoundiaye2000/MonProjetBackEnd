@@ -12,4 +12,6 @@ public interface ReservationService {
     void deleteById(Long id);
     Reservation convertDtoToEntity(ReservationDTO reservationDTO);
     ReservationDTO convertEntityToDto(Reservation reservation);
+    
+    
 }

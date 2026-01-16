@@ -107,7 +107,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public User findUserByUsername(String username) {
+    public User findUserByEmail(String username) {
         List<User> users = userRepository.findByEmail(username);
         if(users.isEmpty()) {
             return null;
@@ -122,7 +122,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public User addRoleToUser(String username, String rolename) {
-        User user = findUserByUsername(username);
+        User user = findUserByEmail(username);
         if (user == null) {
             throw new RuntimeException("Utilisateur non trouvé: " + username);
         }

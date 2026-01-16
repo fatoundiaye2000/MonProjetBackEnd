@@ -12,5 +12,4 @@ public interface EvenementService {
     void deleteById(Long id);
     Evenement convertDtoToEntity(EvenementDTO evenementDTO);
     EvenementDTO convertEntityToDto(Evenement evenement);
-    
 }

@@ -3,13 +3,7 @@ package com.example.demo.dto;
 import java.util.List;
 
 public class UserDTO {
-    private Long idUser;
-    private String nom;
-    private String prenom;
-    private String email;
-    private String password;
-    private List<RoleDTO> roles; // ✅ CORRECTION: role → roles (liste)
-
+   
     public UserDTO() {}
 
     public UserDTO(Long idUser, String nom, String prenom, String email, String password, List<RoleDTO> roles) {
@@ -20,6 +14,12 @@ public class UserDTO {
         this.password = password;
         this.roles = roles; // ✅ CORRECTION
     }
+ private Long idUser;
+    private String nom;
+    private String prenom;
+    private String email;
+    private String password;
+    private List<RoleDTO> roles; // ✅ CORRECTION: role → roles (liste)
 
     // Getters and setters
     public Long getIdUser() {

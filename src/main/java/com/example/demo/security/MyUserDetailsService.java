@@ -19,22 +19,33 @@ public class MyUserDetailsService implements UserDetailsService {
     UserService userService;
 
     @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        User user = userService.findUserByUsername(username);
+    public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
+        System.out.println("🔍 MyUserDetailsService appelé avec email: " + email);
         
-        if (user == null)
-            throw new UsernameNotFoundException("Utilisateur introuvable !");
+        // Recherche par email
+        User user = userService.findUserByEmail(email);
+        
+        if (user == null) {
+            System.out.println("❌ Utilisateur introuvable avec email: " + email);
+            throw new UsernameNotFoundException("Utilisateur introuvable avec email: " + email);
+        }
+        
+        System.out.println("✅ Utilisateur trouvé: " + user.getEmail());
+        System.out.println("🔑 Mot de passe (hashé): " + user.getPassword());
         
         List<GrantedAuthority> auths = new ArrayList<>();
         
-        // PARCOURIR TOUS LES RÔLES (ManyToMany)
+        // Parcourir tous les rôles
         user.getRoles().forEach(role -> {
             GrantedAuthority authority = new SimpleGrantedAuthority(role.getRole());
             auths.add(authority);
+            System.out.println("🎭 Rôle ajouté: " + role.getRole());
         });
         
+        System.out.println("📋 Création de UserDetails pour Spring Security");
+        
         return new org.springframework.security.core.userdetails.User(
-            user.getEmail(), 
+            user.getEmail(),
             user.getPassword(), 
             auths);
     }
