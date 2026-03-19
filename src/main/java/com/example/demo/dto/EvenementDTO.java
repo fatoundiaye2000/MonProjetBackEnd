@@ -124,4 +124,9 @@ public class EvenementDTO {
     public String toString() {
         return "EvenementDTO [idEvent=" + idEvent + ", titreEvent=" + titreEvent + ", description=" + description + ", dateDebut=" + dateDebut + ", dateFin=" + dateFin + ", image=" + image + ", nbPlace=" + nbPlace + ", typeEvent=" + typeEvent + ", adresse=" + adresse + ", tarif=" + tarif + ", organisateur=" + organisateur + "]";
     }
+
+	public void setTitre_Event(String string) {
+		// TODO Auto-generated method stub
+		
+	}
 }

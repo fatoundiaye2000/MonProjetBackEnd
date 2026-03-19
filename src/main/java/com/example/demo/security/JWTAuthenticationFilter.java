@@ -38,7 +38,13 @@ public class JWTAuthenticationFilter extends OncePerRequestFilter {
                path.equals("/test") ||
                path.startsWith("/api/users/register") ||
                path.startsWith("/api/test") ||
-               method.equals("OPTIONS");
+               method.equals("OPTIONS") ||
+               // ✅ SWAGGER - ne pas filtrer ces chemins
+               path.startsWith("/swagger-ui") ||
+               path.startsWith("/v3/api-docs") ||
+               path.startsWith("/swagger-resources") ||
+               path.startsWith("/webjars") ||
+               path.equals("/swagger-ui.html");
     }
     
     @Override

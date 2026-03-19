@@ -1,4 +1,4 @@
-package com.example.demo.config;
+package com.example.demo.config; 
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -88,27 +88,49 @@ public class SecurityConfig {
             
             .authorizeHttpRequests(requests -> 
                 requests
-                    // ⭐⭐⭐ PERMETTRE OPTIONS POUR CORS ⭐⭐⭐
+                    // =========================================================
+                    // PERMETTRE OPTIONS POUR CORS
+                    // =========================================================
                     .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                     
                     // =========================================================
-                    // ⭐⭐⭐ CRITIQUE : PERMETTRE ACCÈS AUX IMAGES SANS AUTH ⭐⭐⭐
+                    // SWAGGER - ACCES PUBLIC (DEJA PRESENT, RIEN A CHANGER ici)
                     // =========================================================
-                    .requestMatchers("/files/**").permitAll()           // ← AJOUTEZ CECI
-                    .requestMatchers("/uploads/**").permitAll()         // ← AJOUTEZ CECI
-                    .requestMatchers("/api/files/**").permitAll()       // ← AJOUTEZ CECI
+                    .requestMatchers(
+                        "/swagger-ui.html",
+                        "/swagger-ui/**",
+                        "/v3/api-docs/**",
+                        "/v3/api-docs.yaml",
+                        "/v3/api-docs.json",
+                        "/swagger-resources/**",
+                        "/swagger-resources",
+                        "/webjars/**"
+                    ).permitAll()
                     
-                    // ⭐⭐⭐ ENDPOINTS PUBLICS (SANS AUTHENTIFICATION) ⭐⭐⭐
+                    // =========================================================
+                    // ACCES AUX IMAGES SANS AUTH
+                    // =========================================================
+                    .requestMatchers("/files/**").permitAll()
+                    .requestMatchers("/uploads/**").permitAll()
+                    .requestMatchers("/api/files/**").permitAll()
+                    
+                    // =========================================================
+                    // ENDPOINTS PUBLICS (SANS AUTHENTIFICATION)
+                    // =========================================================
                     .requestMatchers("/test").permitAll()
                     .requestMatchers("/login").permitAll()
                     .requestMatchers("/error").permitAll()
                     .requestMatchers("/favicon.ico").permitAll()
                     
-                    // ⭐⭐⭐ API PUBLIQUE (SANS AUTH) ⭐⭐⭐
+                    // =========================================================
+                    // API PUBLIQUE (SANS AUTH)
+                    // =========================================================
                     .requestMatchers(HttpMethod.POST, "/api/users/register").permitAll()
                     .requestMatchers("/api/test/**").permitAll()
                     
-                    // ⭐⭐⭐ POUR LE DÉVELOPPEMENT - PERMETTRE L'ACCÈS AUX DONNÉES ⭐⭐⭐
+                    // =========================================================
+                    // POUR LE DEVELOPPEMENT - PERMETTRE L'ACCES AUX DONNEES
+                    // =========================================================
                     .requestMatchers(HttpMethod.GET, "/api/users/all").permitAll()
                     .requestMatchers(HttpMethod.GET, "/api/evenements/**").permitAll()
                     .requestMatchers(HttpMethod.GET, "/api/typeevents/**").permitAll()
@@ -117,7 +139,9 @@ public class SecurityConfig {
                     .requestMatchers(HttpMethod.GET, "/api/reservations/**").permitAll()
                     .requestMatchers(HttpMethod.GET, "/api/roles/**").permitAll()
                     
-                    // ⭐⭐⭐ RÈGLES MÉTIER (AUTH REQUISE) - POST/PUT/DELETE ⭐⭐⭐
+                    // =========================================================
+                    // REGLES METIER - POST / PUT / DELETE necessite ADMIN
+                    // =========================================================
                     .requestMatchers(HttpMethod.POST, "/api/users/**").hasAuthority("ADMIN")
                     .requestMatchers(HttpMethod.PUT, "/api/users/**").hasAuthority("ADMIN")
                     .requestMatchers(HttpMethod.DELETE, "/api/users/**").hasAuthority("ADMIN")
@@ -146,14 +170,14 @@ public class SecurityConfig {
                     .requestMatchers(HttpMethod.PUT, "/api/tarifs/**").hasAuthority("ADMIN")
                     .requestMatchers(HttpMethod.DELETE, "/api/tarifs/**").hasAuthority("ADMIN")
                     
-                    // ⭐⭐⭐ TOUTES LES AUTRES REQUÊTES NÉCESSITENT UNE AUTHENTIFICATION ⭐⭐⭐
+                    // =========================================================
+                    // TOUTES LES AUTRES REQUETES NECESSITENT UNE AUTHENTIFICATION
+                    // =========================================================
                     .anyRequest().authenticated()
             )
             
-            // ⭐⭐⭐ CONFIGURER L'AUTHENTIFICATION ⭐⭐⭐
             .authenticationProvider(authenticationProvider())
             
-            // ⭐⭐⭐ AJOUTER LE FILTRE JWT ⭐⭐⭐
             .addFilterBefore(jwtAuthenticationFilter(), UsernamePasswordAuthenticationFilter.class);
         
         return http.build();
